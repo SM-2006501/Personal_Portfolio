@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saheli Mukherjee | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --surface-color: #1e293b;
+            --text-color: #f8fafc;
+            --text-secondary: #94a3b8;
+            --primary-color: #38bdf8;
+            --primary-hover: #7dd3fc;
+            --border-color: #334155;
+            --transition-speed: 0.3s;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f8fafc;
+            --surface-color: #ffffff;
+            --text-color: #0f172a;
+            --text-secondary: #475569;
+            --primary-color: #0284c7;
+            --primary-hover: #0369a1;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: var(--surface-color);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color var(--transition-speed);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: color var(--transition-speed);
+        }
+
+        /* Container & Sections */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 6rem 0 4rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 50%;
+            height: 3px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        #hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 4rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary-color);
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .objective {
+            max-width: 700px;
+            margin: 0 auto 2rem auto;
+            font-size: 1.1rem;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-icons a {
+            color: var(--text-color);
+            font-size: 1.8rem;
+            transition: color var(--transition-speed), transform var(--transition-speed);
+        }
+
+        .social-icons a:hover {
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: #0f172a;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color var(--transition-speed), transform var(--transition-speed);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Projects Section */
+        .project-card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-top: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .project-title h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .project-date {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .project-ecosystem {
+            background-color: var(--border-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .project-details {
+            list-style-type: none;
+        }
+
+        .project-details li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-details li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+        }
+
+        /* Skills Section */
+        .skills-filter {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: var(--surface-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary-color);
+            color: #0f172a;
+            border-color: var(--primary-color);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .skill-item {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: transform var(--transition-speed);
+        }
+
+        .skill-item:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary-color);
+        }
+
+        /* Education & Soft Skills Flex Grid */
+        .two-column-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .two-column-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none; /* Simplified for single page snippet */
+            }
+        }
+
+        .edu-timeline, .soft-skills-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .edu-card, .soft-skill-card {
+            background-color: var(--surface-color);
+            border-left: 4px solid var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .edu-card h4, .soft-skill-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .edu-meta {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .edu-score {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* Contact Details Section */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-box {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .info-box i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .info-box div p:first-child {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--surface-color);
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">SM.</div>
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education & Profile</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        
+        <section id="hero">
+            <div class="hero-content">
+                <h1>Hi, I'm <span>Saheli Mukherjee</span></h1>
+                <p class="tagline">Self-motivated and a relentless taskmaster</p>
+                <p class="objective">
+                    Committed and productive professional striving to carve out a meaningful existence and growth path in the field of Information Technology. Confident in leveraging strong technical foundational knowledge, adaptability, and an innate drive to achieve organizational excellence while consistently refining practical development skills.
+                </p>
+                <div class="social-icons">
+                    <a href="mailto:mukherjeesaheli338@gmail.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
+                    <a href="https://linkedin.com/in/saheli-mukherjee-1180212a7" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                </div>
+                <a href="#contact" class="btn">Get In Touch</a>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2 class="section-title">Projects</h2>
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-title">
+                        <h3>Simple Notification System (SNS) Implementation</h3>
+                        <span class="project-ecosystem"><i class="fab fa-aws"></i> Amazon Web Services (AWS)</span>
+                    </div>
+                    <span class="project-date">Nov 2025 - Dec 2025</span>
+                </div>
+                <ul class="project-details">
+                    <li>Engineered a scalable, reliable, and serverless architecture utilizing AWS cloud services to dispatch notifications instantaneously to subscribers.</li>
+                    <li>Created an interactive and minimalist front-end interface using HTML5 & CSS3, allowing seamless subscription captures via user email validation.</li>
+                    <li>Deployed static assets and web deliverables securely utilizing an Amazon S3 Bucket configured for static website hosting.</li>
+                    <li>Built and operationalized back-end triggers inside AWS Lambda using Python to capture subscription events, pipeline payload requests, and interact efficiently with AWS SNS Topics.</li>
+                    <li>Configured granular management policies, subscriptions, access structures, and parameter schemas natively through the AWS Management Console.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-filter">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="cloud">Cloud Computing</button>
+                <button class="filter-btn" data-filter="languages">Languages</button>
+                <button class="filter-btn" data-filter="web">Web Technologies</button>
+                <button class="filter-btn" data-filter="enterprise">Databases & Enterprise</button>
+            </div>
+            <div class="skills-grid" id="skillsGrid">
+                <div class="skill-item" data-category="cloud">AWS SNS</div>
+                <div class="skill-item" data-category="cloud">AWS Lambda</div>
+                <div class="skill-item" data-category="cloud">AWS S3</div>
+                <div class="skill-item" data-category="cloud">AWS Console</div>
+                <div class="skill-item" data-category="languages">Java</div>
+                <div class="skill-item" data-category="languages">Python</div>
+                <div class="skill-item" data-category="languages">C</div>
+                <div class="skill-item" data-category="languages">PHP</div>
+                <div class="skill-item" data-category="web">HTML5</div>
+                <div class="skill-item" data-category="web">CSS3</div>
+                <div class="skill-item" data-category="web">JavaScript</div>
+                <div class="skill-item" data-category="enterprise">DBMS</div>
+                <div class="skill-item" data-category="enterprise">Cisco Networking</div>
+                <div class="skill-item" data-category="enterprise">SAP S/4 HANA</div>
+                <div class="skill-item" data-category="enterprise">SAP-ABAP</div>
+            </div>
+        </section>
+
+        <section id="education">
+            <div class="two-column-grid">
+                <div>
+                    <h2 class="section-title">Education</h2>
+                    <div class="edu-timeline">
+                        <div class="edu-card">
+                            <h4>BCA (Bachelor of Computer Application)</h4>
+                            <p class="edu-meta">Techno India Hooghly Campus - MAKAUT University | Graduation: 2027</p>
+                            <p>Score: <span class="edu-score">7.77 CGPA</span></p>
+                        </div>
+                        <div class="edu-card">
+                            <h4>Class 12 / Higher Secondary</h4>
+                            <p class="edu-meta">West Bengal Council of Higher Secondary Education (WBCHSE) | Year: 2023</p>
+                            <p>Score: <span class="edu-score">56.8% (Standard)</span></p>
+                        </div>
+                        <div class="edu-card">
+                            <h4>Class 10 / Secondary Education</h4>
+                            <p class="edu-meta">West Bengal Board of Secondary Education (WBBSE) | Year: 2021</p>
+                            <p>Score: <span class="edu-score">73.14%</span></p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="section-title">Core Competencies</h2>
+                    <div class="soft-skills-container">
+                        <div class="soft-skill-card">
+                            <h4>Leadership & Collaboration</h4>
+                            <p class="edu-meta">Capable of performing robustly within highly collaborative environments, with experienced capabilities in guiding or leading group assignments.</p>
+                        </div>
+                        <div class="soft-skill-card">
+                            <h4>Mentorship & Adaptability</h4>
+                            <p class="edu-meta">Natural aptitude for academic and technical guidance with strong, structured communication frameworks.</p>
+                        </div>
+                        <div class="soft-skill-card">
+                            <h4>Mindset & Self-Awareness</h4>
+                            <p class="edu-meta">Driven by optimistic thinking, acute self-awareness, grit, and a resolute focus on deadline compliance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2 class="section-title">Contact & Details</h2>
+            <div class="info-grid">
+                <div class="info-box">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <p>Phone</p>
+                        <p>+91 9875513117</p>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <p>Email</p>
+                        <p style="font-size: smaller;">
+                            mukherjeesaheli338@gmail.com
+                        </p>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <p>Location</p>
+                        <p>Magra, Hooghly, WB</p>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <i class="fa-solid fa-language"></i>
+                    <div>
+                        <p>Languages</p>
+                        <p>English, Bengali, Hindi</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Saheli Mukherjee. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Light/Dark Theme Switcher
+        const themeToggle = document.getElementById('themeToggle');
+        const icon = themeToggle.querySelector('i');
+        
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'light') {
+                document.documentElement.removeAttribute('data-theme');
+                icon.className = 'fa-solid fa-moon';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                icon.className = 'fa-solid fa-sun';
+            }
+        });
+
+        // Dynamic Portfolio Skills Filter Engine
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const skillItems = document.querySelectorAll('.skill-item');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Adjust Active Button States
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                // Filter Logic Process
+                const filterValue = button.getAttribute('data-filter');
+                skillItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
